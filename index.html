@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llm-api-catalog — Verified AI API Providers</title>
+<meta name="description" content="An open, machine-readable catalog of verified AI API providers: chat, image, video and speech — free tiers, rate limits, API-key links and browser CORS status.">
+<style>
+  :root {
+    --bg: #0b0f17; --surface: #131a28; --surface2: #0e1420; --border: #22304a;
+    --text: #e8eef7; --muted: #93a4bd; --accent: #5ea2ff;
+    --free: #2fbf71; --trial: #e6b93d; --paid: #8d9bb5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 2.2rem 1rem 1rem; text-align: center; }
+  header h1 { margin: 0 0 .4rem; font-size: 2rem; letter-spacing: -.02em; }
+  header p { margin: 0 auto; max-width: 640px; color: var(--muted); line-height: 1.5; }
+  header a, footer a { color: var(--accent); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+             padding: 1rem; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  .filters button { background: var(--surface); color: var(--text); border: 1px solid var(--border);
+                    border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font-size: .9rem; }
+  .filters button[aria-pressed="true"] { background: var(--accent); color: #06101f; border-color: var(--accent); font-weight: 600; }
+  .filters .sep { width: 1px; background: var(--border); margin: 0 .25rem; }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 1rem 2rem; }
+  #count { color: var(--muted); text-align: center; margin: .5rem 0 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem; }
+  .card h2 { margin: 0 0 .35rem; font-size: 1.1rem; }
+  .card code { display: block; color: var(--muted); font-size: .78rem; word-break: break-all; margin-bottom: .6rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+  .badge { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+           border-radius: 999px; padding: .18rem .55rem; border: 1px solid var(--border); color: var(--muted); }
+  .badge.free { color: #06130b; background: var(--free); border-color: var(--free); }
+  .badge.trial { color: #171106; background: var(--trial); border-color: var(--trial); }
+  .badge.paid { color: var(--paid); }
+  .card p { margin: .35rem 0; font-size: .88rem; line-height: 1.45; color: var(--text); }
+  .card p.meta { color: var(--muted); font-size: .82rem; }
+  .card a { color: var(--accent); font-size: .85rem; }
+  #fallback { display: none; background: var(--surface2); border: 1px dashed var(--border);
+              border-radius: 14px; padding: 1.2rem; color: var(--muted); line-height: 1.55; }
+  footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem 2.5rem; font-size: .9rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>llm-api-catalog</h1>
+  <p>An open, machine-readable catalog of <strong>verified AI API providers</strong> — chat completion,
+     text-to-image, text-to-video and text-to-speech — with free tiers, rate limits, API-key links and
+     browser CORS status. This is the data behind
+     <a href="https://exort.imeijistudio.org/playground/">My Playground</a>.</p>
+</header>
+
+<div class="filters" id="filters">
+  <button data-cat="all" aria-pressed="true">All</button>
+  <button data-cat="chat" aria-pressed="false">Chat</button>
+  <button data-cat="image" aria-pressed="false">Image</button>
+  <button data-cat="video" aria-pressed="false">Video</button>
+  <button data-cat="tts" aria-pressed="false">Speech</button>
+  <span class="sep"></span>
+  <button data-price="all" aria-pressed="true">Any price</button>
+  <button data-price="free" aria-pressed="false">Free</button>
+  <button data-price="trial" aria-pressed="false">Trial</button>
+  <button data-price="paid" aria-pressed="false">Paid</button>
+</div>
+
+<main>
+  <p id="count"></p>
+  <div id="fallback">
+    <strong>The catalog could not be loaded in this view.</strong><br>
+    This page reads <code>providers.json</code> next to it, which needs an HTTP server
+    (for example GitHub Pages) — opening the file directly from disk blocks that request.<br>
+    You can browse the raw data instead:
+    <a href="providers.json">providers.json</a> · or try every provider live in
+    <a href="https://exort.imeijistudio.org/playground/">My Playground</a>.
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  Maintained by <a href="https://exort.imeijistudio.org">Yoga — Backend &amp; LLM Engineer</a> ·
+  Try them all in the <a href="https://exort.imeijistudio.org/playground/">Playground</a> ·
+  Data: <a href="providers.json">providers.json</a> (MIT)
+</footer>
+
+<script>
+(function () {
+  var grid = document.getElementById('grid');
+  var count = document.getElementById('count');
+  var fallback = document.getElementById('fallback');
+  var state = { cat: 'all', price: 'all' };
+  var providers = [];
+
+  function badge(text, cls) {
+    return '<span class="badge ' + (cls || '') + '">' + text + '</span>';
+  }
+
+  function render() {
+    var shown = providers.filter(function (p) {
+      var catOk = state.cat === 'all' || p.categories.indexOf(state.cat) !== -1;
+      var priceOk = state.price === 'all' || p.pricing === state.price;
+      return catOk && priceOk;
+    });
+    count.textContent = 'Showing ' + shown.length + ' of ' + providers.length + ' providers';
+    grid.innerHTML = shown.map(function (p) {
+      var html = '<article class="card"><h2>' + p.name + '</h2><code>' + p.base_url + '</code>';
+      html += '<div class="badges">' + badge(p.pricing, p.pricing);
+      p.categories.forEach(function (c) { html += badge(c); });
+      html += badge('CORS: ' + p.browser_cors) + '</div>';
+      if (p.rate_limit) html += '<p class="meta">' + p.rate_limit + '</p>';
+      if (p.notes) html += '<p>' + p.notes + '</p>';
+      if (p.api_key_url) html += '<a href="' + p.api_key_url + '" target="_blank" rel="noopener noreferrer">Get an API key ↗</a>';
+      return html + '</article>';
+    }).join('');
+  }
+
+  document.getElementById('filters').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.cat) {
+      state.cat = btn.dataset.cat;
+      document.querySelectorAll('[data-cat]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    }
+    if (btn.dataset.price) {
+      state.price = btn.dataset.price;
+      document.querySelectorAll('[data-price]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    }
+    render();
+  });
+
+  fetch('providers.json')
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) { providers = data; render(); })
+    .catch(function () { fallback.style.display = 'block'; count.textContent = ''; });
+})();
+</script>
+</body>
+</html>

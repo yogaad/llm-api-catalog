@@ -1,0 +1,509 @@
+[
+  {
+    "name": "Agnes AI",
+    "base_url": "https://apihub.agnes-ai.com/v1",
+    "categories": [
+      "chat",
+      "image"
+    ],
+    "pricing": "paid",
+    "rate_limit": "Public reference: text ±20 RPM",
+    "api_key_url": "https://platform.agnes-ai.com/",
+    "browser_cors": "verified",
+    "notes": "OpenAI-compatible chat and image endpoints."
+  },
+  {
+    "name": "AI21",
+    "base_url": "https://api.ai21.com/studio/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "trial",
+    "rate_limit": "One-time $10 trial credit (no card); official rate limits: 10 RPS · 200 RPM (Jamba models)",
+    "api_key_url": "https://studio.ai21.com",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "Anthropic",
+    "base_url": "https://api.anthropic.com",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://console.anthropic.com",
+    "browser_cors": "verified",
+    "notes": "Proprietary Messages API (not OpenAI-shaped). Browser access is officially supported via the anthropic-dangerous-direct-browser-access header. Rate limits are tiered by usage and not published as a single table."
+  },
+  {
+    "name": "Cerebras",
+    "base_url": "https://api.cerebras.ai/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "trial",
+    "rate_limit": "Trial $5 (30 days, payment method required): gpt-oss-120b 5 RPM · 30K uncached TPM / 90K total TPM · 1M tokens/day",
+    "api_key_url": "https://cloud.cerebras.ai",
+    "browser_cors": "readable-errors",
+    "notes": "Partial CORS: preflight passes, but 401 error responses may lack CORS headers, so bad-key errors can surface as 'Failed to fetch'."
+  },
+  {
+    "name": "Cloudflare Workers AI",
+    "base_url": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai",
+    "categories": [
+      "chat",
+      "image"
+    ],
+    "pricing": "free",
+    "rate_limit": "Free: 10,000 Neurons/day (Workers Free plan); text models max 300 RPM",
+    "api_key_url": "https://dash.cloudflare.com",
+    "browser_cors": "blocked",
+    "notes": "No browser CORS (OPTIONS returns 405) — browser-direct calls fail; route through a Worker/proxy. Requires your Account ID plus an API token."
+  },
+  {
+    "name": "Cohere",
+    "base_url": "https://api.cohere.com/v2",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "trial",
+    "rate_limit": "Trial keys: max 1,000 calls/month · Chat 20 RPM (trial) vs 500 RPM (production)",
+    "api_key_url": "https://dashboard.cohere.com/api-keys",
+    "browser_cors": "verified",
+    "notes": "Trial keys are free for experimentation."
+  },
+  {
+    "name": "DeepSeek",
+    "base_url": "https://api.deepseek.com",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "paid",
+    "rate_limit": "Concurrency limits 2,500 (Flash) / 500 (V4-Pro); no RPM published",
+    "api_key_url": "https://platform.deepseek.com",
+    "browser_cors": "verified",
+    "notes": "No free API tier — prepaid per-token billing (very cheap)."
+  },
+  {
+    "name": "Fireworks AI",
+    "base_url": "https://api.fireworks.ai/inference/v1",
+    "categories": [
+      "chat",
+      "image"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://fireworks.ai",
+    "browser_cors": "unverified",
+    "notes": "Model IDs use full paths, e.g. accounts/fireworks/models/…"
+  },
+  {
+    "name": "FriendliAI",
+    "base_url": "https://api.friendli.ai/serverless/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://suite.friendli.ai",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "Google Gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta",
+    "categories": [
+      "chat",
+      "image",
+      "video",
+      "tts"
+    ],
+    "pricing": "free",
+    "rate_limit": "Per-model limits are shown in Google AI Studio; no public rate-limit table is published anymore",
+    "api_key_url": "https://aistudio.google.com/apikey",
+    "browser_cors": "verified",
+    "notes": "Genuine free tier for Flash models. Veo text-to-video is paid-only. Also offers native image editing (scene continuation)."
+  },
+  {
+    "name": "Groq",
+    "base_url": "https://api.groq.com/openai/v1",
+    "categories": [
+      "chat",
+      "tts"
+    ],
+    "pricing": "free",
+    "rate_limit": "Free plan: 30 RPM · 1,000 requests/day · 8,000 TPM · 200,000 tokens/day per model",
+    "api_key_url": "https://console.groq.com",
+    "browser_cors": "verified",
+    "notes": "Genuine ongoing free plan, no payment method required."
+  },
+  {
+    "name": "Hugging Face",
+    "base_url": "https://router.huggingface.co/v1",
+    "categories": [
+      "chat",
+      "image",
+      "tts"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained",
+    "browser_cors": "verified",
+    "notes": "Chat router is CORS-verified from the browser; image task endpoints are unverified. Free accounts get no Inference Providers credits (PRO includes monthly credits)."
+  },
+  {
+    "name": "Hyperbolic",
+    "base_url": "https://api.hyperbolic.ai/inference/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://app.hyperbolic.ai/settings/api-keys",
+    "browser_cors": "unverified",
+    "notes": "New API base — the old api.hyperbolic.xyz endpoint is dead. Text + vision only; image generation and TTS were dropped."
+  },
+  {
+    "name": "MiniMax",
+    "base_url": "https://api.minimax.io/v1",
+    "categories": [
+      "chat",
+      "image",
+      "video",
+      "tts"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://platform.minimax.io",
+    "browser_cors": "unverified",
+    "notes": "One account covers chat, image, async video (Hailuo) and speech."
+  },
+  {
+    "name": "Mistral AI",
+    "base_url": "https://api.mistral.ai/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "paid",
+    "rate_limit": "Rate limits are shown only in the Mistral console",
+    "api_key_url": "https://console.mistral.ai/api-keys",
+    "browser_cors": "verified",
+    "notes": "Free-tier status is disputed between sources (Oct vs Nov 2026); treated as paid until re-verified in the console."
+  },
+  {
+    "name": "ModelScope",
+    "base_url": "https://api-inference.modelscope.cn/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "free",
+    "rate_limit": "Free via daily Magicube credits (200/day + 50/day after linking Alibaba Cloud); ±0.5–2 credits per call depending on model size",
+    "api_key_url": "https://modelscope.cn/my/myaccesstoken",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "Moonshot / Kimi",
+    "base_url": "https://api.moonshot.ai/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://platform.kimi.ai",
+    "browser_cors": "unverified",
+    "notes": "Keys are region-bound: international (api.moonshot.ai) vs China (api.moonshot.cn) keys are not interchangeable."
+  },
+  {
+    "name": "Novita AI",
+    "base_url": "https://api.novita.ai",
+    "categories": [
+      "chat",
+      "image",
+      "video",
+      "tts"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://novita.ai",
+    "browser_cors": "unverified",
+    "notes": "Image and video run as async task APIs (submit → poll task-result)."
+  },
+  {
+    "name": "NVIDIA NIM",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://build.nvidia.com",
+    "browser_cors": "blocked",
+    "notes": "Free for NVIDIA Developer Program members for prototyping/evaluation. No CORS headers — browser-direct calls fail; use a proxy."
+  },
+  {
+    "name": "OpenAI",
+    "base_url": "https://api.openai.com/v1",
+    "categories": [
+      "chat",
+      "image",
+      "tts"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://platform.openai.com/api-keys",
+    "browser_cors": "readable-errors",
+    "notes": "Partial CORS: preflight passes, but error responses may lack CORS headers, so bad-key errors can surface as 'Failed to fetch'."
+  },
+  {
+    "name": "OpenRouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "free",
+    "rate_limit": "Free tier: 20 RPM · 50 requests/day (:free models); 1,000 requests/day after ≥$10 total credit purchases",
+    "api_key_url": "https://openrouter.ai/keys",
+    "browser_cors": "verified",
+    "notes": "Genuine ongoing free tier via :free model variants; no card needed to start."
+  },
+  {
+    "name": "OVHcloud AI Endpoints",
+    "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "free",
+    "rate_limit": "Anonymous without a key: 2 RPM per model; with a key: 400 RPM per project",
+    "api_key_url": "https://www.ovh.com/manager",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "Pollinations",
+    "base_url": "https://gen.pollinations.ai",
+    "categories": [
+      "chat",
+      "image",
+      "tts"
+    ],
+    "pricing": "paid",
+    "rate_limit": "Legacy publishable key: 1 pollen/IP/hour",
+    "api_key_url": "https://enter.pollinations.ai",
+    "browser_cors": "unverified",
+    "notes": "An API key is now required; the old free no-key access is retired."
+  },
+  {
+    "name": "SambaNova",
+    "base_url": "https://api.sambanova.ai/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "free",
+    "rate_limit": "Free tier: 20 RPM · 20 requests/day · 200,000 tokens/day per model",
+    "api_key_url": "https://cloud.sambanova.ai/apis",
+    "browser_cors": "unverified",
+    "notes": "Genuine ongoing free tier when no payment method is linked."
+  },
+  {
+    "name": "SiliconFlow",
+    "base_url": "https://api.siliconflow.com/v1",
+    "categories": [
+      "chat"
+    ],
+    "pricing": "free",
+    "rate_limit": "Free models have fixed per-model limits; new accounts (tier L0): 1,000 RPM · 40,000 TPM",
+    "api_key_url": "https://cloud.siliconflow.com/account/ak",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "Together AI",
+    "base_url": "https://api.together.ai/v1",
+    "categories": [
+      "chat",
+      "image",
+      "tts"
+    ],
+    "pricing": "paid",
+    "rate_limit": "Paid only — no free trial; a minimum $15 credit purchase is required before you can create an API key",
+    "api_key_url": "https://api.together.ai",
+    "browser_cors": "verified",
+    "notes": null
+  },
+  {
+    "name": "xAI (Grok)",
+    "base_url": "https://api.x.ai/v1",
+    "categories": [
+      "chat",
+      "image",
+      "video"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://console.x.ai",
+    "browser_cors": "verified",
+    "notes": "Video is async (submit → poll). Prepaid credits; no free tier."
+  },
+  {
+    "name": "Z.ai (GLM)",
+    "base_url": "https://api.z.ai/api/paas/v4",
+    "categories": [
+      "chat",
+      "image"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://z.ai",
+    "browser_cors": "blocked",
+    "notes": "Browser fetch is blocked in Playground testing (Failed to fetch) — use a proxy."
+  },
+  {
+    "name": "Black Forest Labs",
+    "base_url": "https://api.bfl.ai/v1",
+    "categories": [
+      "image",
+      "video"
+    ],
+    "pricing": "paid",
+    "rate_limit": "Concurrency limits: 24 (standard) · 6 (kontext-max); result URLs expire after ±10 minutes–1 hour",
+    "api_key_url": "https://dashboard.bfl.ai",
+    "browser_cors": "unverified",
+    "notes": "Async API: submit → poll the returned polling_url. Auth uses an x-key header."
+  },
+  {
+    "name": "fal.ai",
+    "base_url": "https://fal.run",
+    "categories": [
+      "image",
+      "video"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://fal.ai/dashboard/keys",
+    "browser_cors": "unverified",
+    "notes": "Async queue API. Auth uses 'Authorization: Key …' (not Bearer). fal.ai officially advises against putting keys in browser code — fine for bring-your-own-key use."
+  },
+  {
+    "name": "Ideogram",
+    "base_url": "https://api.ideogram.ai",
+    "categories": [
+      "image"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://ideogram.ai/platform",
+    "browser_cors": "unverified",
+    "notes": "Prepaid API credits (a free web account is not API balance). Ideogram officially recommends calling from a server."
+  },
+  {
+    "name": "Recraft",
+    "base_url": "https://external.api.recraft.ai/v1",
+    "categories": [
+      "image"
+    ],
+    "pricing": "paid",
+    "rate_limit": "100 images/minute · 5 requests/second",
+    "api_key_url": "https://www.recraft.ai/app/api/api-keys",
+    "browser_cors": "unverified",
+    "notes": "Prepaid API units; the token requires a positive balance."
+  },
+  {
+    "name": "Replicate",
+    "base_url": "https://api.replicate.com/v1",
+    "categories": [
+      "image",
+      "video"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://replicate.com/account/api-tokens",
+    "browser_cors": "unverified",
+    "notes": "Async predictions (submit → poll). Pay-as-you-go; no free tier."
+  },
+  {
+    "name": "Segmind",
+    "base_url": "https://api.segmind.com/v1",
+    "categories": [
+      "image"
+    ],
+    "pricing": "paid",
+    "rate_limit": "60 RPM (pay-as-you-go)",
+    "api_key_url": "https://platform.segmind.com/api-keys",
+    "browser_cors": "unverified",
+    "notes": "Per-model endpoint slugs."
+  },
+  {
+    "name": "Stability AI",
+    "base_url": "https://api.stability.ai",
+    "categories": [
+      "image"
+    ],
+    "pricing": "trial",
+    "rate_limit": "25 one-time free credits on signup; official rate limit: 150 requests per 10 seconds",
+    "api_key_url": "https://platform.stability.ai/dashboard/api-keys",
+    "browser_cors": "unverified",
+    "notes": "17 operations in the Playground (Generate Ultra/Core/SD 3.5, Outpaint, Inpaint, Erase, Remove Background, Search & Replace/Recolor, Upscale, Control). 1 credit = $0.01. The hosted Stable Video Diffusion API was discontinued on 24 Jul 2025, so Stability is image-only here."
+  },
+  {
+    "name": "Runway",
+    "base_url": "https://api.dev.runwayml.com",
+    "categories": [
+      "video"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://dev.runwayml.com",
+    "browser_cors": "unverified",
+    "notes": "Async tasks (submit → poll /v1/tasks/{id}); requires the X-Runway-Version header."
+  },
+  {
+    "name": "Cartesia",
+    "base_url": "https://api.cartesia.ai",
+    "categories": [
+      "tts"
+    ],
+    "pricing": "paid",
+    "rate_limit": null,
+    "api_key_url": "https://cartesia.ai",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "Deepgram",
+    "base_url": "https://api.deepgram.com",
+    "categories": [
+      "tts"
+    ],
+    "pricing": "trial",
+    "rate_limit": "$200 free credit on signup (no card); Aura-2 $0.030/1,000 characters; max 2,000 characters of text per request",
+    "api_key_url": "https://console.deepgram.com",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "ElevenLabs",
+    "base_url": "https://api.elevenlabs.io",
+    "categories": [
+      "tts"
+    ],
+    "pricing": "free",
+    "rate_limit": "Free tier: 10,000 credits/month (±10 minutes of speech); free ±10 RPM · 2 concurrent",
+    "api_key_url": "https://elevenlabs.io",
+    "browser_cors": "unverified",
+    "notes": null
+  },
+  {
+    "name": "PlayHT",
+    "base_url": "https://api.play.ht",
+    "categories": [
+      "tts"
+    ],
+    "pricing": "trial",
+    "rate_limit": "Free plan: 1,000 TTS characters",
+    "api_key_url": "https://play.ht/studio/api-access",
+    "browser_cors": "unverified",
+    "notes": "Needs two credentials: an API key and a User ID."
+  }
+]
